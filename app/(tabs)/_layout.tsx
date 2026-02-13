@@ -1,8 +1,12 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
+import {
+  Bell,
+  House,
+  TvMinimalPlay,
+  User,
+} from "lucide-react-native";
 import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
@@ -12,22 +16,37 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: Colors[colorScheme ?? "dark"].tint,
         headerShown: false,
         tabBarButton: HapticTab,
-      }}>
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ color }) => <House />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="live"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Live & Video",
+          tabBarIcon: ({ color }) => <TvMinimalPlay />,
+        }}
+      />
+      <Tabs.Screen
+        name="notifikasi"
+        options={{
+          title: "Notifikasi",
+          tabBarIcon: ({ color }) => <Bell />,
+        }}
+      />
+      <Tabs.Screen
+        name="  saya"
+        options={{
+          title: "Saya",
+          tabBarIcon: ({ color }) => <User />,
         }}
       />
     </Tabs>
